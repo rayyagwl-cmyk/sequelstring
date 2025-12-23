@@ -25,6 +25,14 @@ const AppContent: React.FC = () => {
   const [currentView, setCurrentView] = useState<'home' | 'demo' | 'manifesto' | 'ondc' | 'oneticket' | 'about-us' | 'terms' | 'privacy' | 'hyperautomation' | 'impact' | 'idp' | 'newsroom' | 'article-view'>('home');
   const [selectedArticleId, setSelectedArticleId] = useState<string | undefined>(undefined);
 
+  const getScrollBehavior = (): ScrollBehavior => {
+    if (typeof window.matchMedia !== 'function') {
+      return 'smooth';
+    }
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    return prefersReducedMotion ? 'auto' : 'smooth';
+  };
+
   return (
     <div className="min-h-screen font-sans relative overflow-hidden bg-slate-50 dark:bg-slate-950 transition-colors duration-500">
       <SplashScreen onAnimationComplete={() => setLoading(false)} />
@@ -36,7 +44,7 @@ const AppContent: React.FC = () => {
             onNavigate={(view) => {
                 // @ts-ignore - Header view type is slightly less detailed but compatible
                 setCurrentView(view);
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+                window.scrollTo({ top: 0, behavior: getScrollBehavior() });
             }}
         />
         
@@ -73,7 +81,7 @@ const AppContent: React.FC = () => {
                 articleId={selectedArticleId}
                 onOpenArticle={(id) => {
                     setSelectedArticleId(id);
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    window.scrollTo({ top: 0, behavior: getScrollBehavior() });
                 }}
              />
           ) : currentView === 'about-us' ? (
