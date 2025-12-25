@@ -16,6 +16,7 @@ export const GeminiChat: React.FC = () => {
   ]);
   const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -25,12 +26,23 @@ export const GeminiChat: React.FC = () => {
     scrollToBottom();
   }, [messages, isOpen]);
 
+  // Auto-resize textarea
+  useEffect(() => {
+    if (textareaRef.current) {
+      textareaRef.current.style.height = 'auto';
+      textareaRef.current.style.height = `${textareaRef.current.scrollHeight}px`;
+    }
+  }, [input]);
+
   const handleSend = useCallback(async () => {
     if (!input.trim() || isLoading) return;
 
     const userMessage: Message = { id: Date.now().toString(), role: 'user', text: input };
     setMessages(prev => [...prev, userMessage]);
     setInput('');
+    if (textareaRef.current) {
+      textareaRef.current.style.height = 'auto';
+    }
     setIsLoading(true);
 
     // Prepare history for API
@@ -115,20 +127,21 @@ export const GeminiChat: React.FC = () => {
 
           {/* Input Area */}
           <div className="p-4 bg-white border-t border-gray-100">
-            <div className="flex items-center gap-2 bg-gray-50 rounded-full px-4 py-2 border border-gray-200 focus-within:border-ss-mid focus-within:ring-1 focus-within:ring-ss-mid transition-all">
-              <input
-                type="text"
+            <div className="flex items-end gap-2 bg-gray-50 rounded-2xl px-4 py-2 border border-gray-200 focus-within:border-ss-mid focus-within:ring-1 focus-within:ring-ss-mid transition-all">
+              <textarea
+                ref={textareaRef}
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={handleKeyPress}
                 placeholder="Ask about our services..."
-                className="flex-1 bg-transparent border-none outline-none text-sm text-slate-800 placeholder:text-slate-400"
+                className="flex-1 bg-transparent border-none outline-none text-sm text-slate-800 placeholder:text-slate-400 resize-none max-h-28 overflow-y-auto"
                 disabled={isLoading}
+                rows={1}
               />
               <button 
                 onClick={handleSend}
                 disabled={isLoading || !input.trim()}
-                className="text-ss-deep disabled:opacity-30 hover:text-ss-mid transition-colors"
+                className="text-ss-deep disabled:opacity-30 hover:text-ss-mid transition-colors pb-1"
               >
                 <Send size={18} />
               </button>
