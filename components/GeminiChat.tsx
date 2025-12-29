@@ -125,6 +125,9 @@ export const GeminiChat: React.FC = () => {
                 className="flex-1 bg-transparent border-none outline-none text-sm text-slate-800 placeholder:text-slate-400"
                 disabled={isLoading}
               />
+              {input.length > 0 && (
+                <p className="text-[10px] text-slate-400 hidden sm:block">Press Enter to send</p>
+              )}
               <button 
                 onClick={handleSend}
                 disabled={isLoading || !input.trim()}
