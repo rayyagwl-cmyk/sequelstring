@@ -306,13 +306,14 @@ export const Header: React.FC<HeaderProps> = ({ showLogo = true, onNavigate }) =
              </div>
 
              {/* BOTTOM BAR: Switch Mode */}
-             <div 
-                className="w-full py-5 px-8 lg:px-24 bg-white text-slate-900 flex items-center justify-between cursor-pointer hover:bg-slate-200 transition-colors border-t border-slate-200"
+             <button
                 onClick={toggleTheme}
-             >
+                className="w-full py-5 px-8 lg:px-24 bg-white text-slate-900 flex items-center justify-between hover:bg-slate-200 transition-colors border-t border-slate-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-ss-teal"
+                aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+              >
                  <span className="text-sm font-bold uppercase tracking-widest">Switch Mode</span>
                  {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
-             </div>
+             </button>
 
           </div>
         </div>
