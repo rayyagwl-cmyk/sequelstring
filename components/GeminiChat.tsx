@@ -8,6 +8,14 @@ interface Message {
   text: string;
 }
 
+const placeholders = [
+  "What is hyperautomation?",
+  "Tell me about your impact.",
+  "How does ONDC work?",
+  "Explain your One-Ticket solution.",
+  "What services do you offer?",
+];
+
 export const GeminiChat: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState('');
@@ -16,6 +24,9 @@ export const GeminiChat: React.FC = () => {
   ]);
   const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const [placeholderIndex, setPlaceholderIndex] = useState(0);
+  const [placeholder, setPlaceholder] = useState(placeholders[0]);
+  const [isPlaceholderVisible, setIsPlaceholderVisible] = useState(true);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -24,6 +35,23 @@ export const GeminiChat: React.FC = () => {
   useEffect(() => {
     scrollToBottom();
   }, [messages, isOpen]);
+
+  useEffect(() => {
+    if (isOpen) {
+      const interval = setInterval(() => {
+        setIsPlaceholderVisible(false);
+        setTimeout(() => {
+          setPlaceholderIndex(prevIndex => (prevIndex + 1) % placeholders.length);
+          setIsPlaceholderVisible(true);
+        }, 500); // fade out duration
+      }, 3000);
+      return () => clearInterval(interval);
+    }
+  }, [isOpen]);
+
+  useEffect(() => {
+    setPlaceholder(placeholders[placeholderIndex]);
+  }, [placeholderIndex]);
 
   const handleSend = useCallback(async () => {
     if (!input.trim() || isLoading) return;
@@ -34,7 +62,6 @@ export const GeminiChat: React.FC = () => {
     setIsLoading(true);
 
     // Prepare history for API
-    // Mapping current state messages to the format expected by the service/SDK
     const historyForApi = messages.map(m => ({
       role: m.role,
       parts: [{ text: m.text }]
@@ -121,8 +148,8 @@ export const GeminiChat: React.FC = () => {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={handleKeyPress}
-                placeholder="Ask about our services..."
-                className="flex-1 bg-transparent border-none outline-none text-sm text-slate-800 placeholder:text-slate-400"
+                placeholder={placeholder}
+                className={`flex-1 bg-transparent border-none outline-none text-sm text-slate-800 placeholder:text-slate-400 transition-opacity duration-500 ${isPlaceholderVisible ? 'opacity-100' : 'opacity-0'}`}
                 disabled={isLoading}
               />
               <button 
