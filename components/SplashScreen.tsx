@@ -32,7 +32,11 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onAnimationComplete 
   const logoUrl = "https://i.postimg.cc/RCsdZ0FY/ss-removebg-preview-(1).png";
 
   return (
-    <div className={`fixed inset-0 z-[100] flex items-center justify-center transition-all duration-700 ease-out ${stage === 'move' ? 'bg-transparent backdrop-blur-none pointer-events-none' : 'bg-white backdrop-blur-xl'}`}>
+    <div
+      role="status"
+      className={`fixed inset-0 z-[100] flex items-center justify-center transition-all duration-700 ease-out ${stage === 'move' ? 'bg-transparent backdrop-blur-none pointer-events-none' : 'bg-white backdrop-blur-xl'}`}
+    >
+      <span className="sr-only">Loading...</span>
       <div 
         className="relative transition-all duration-[800ms] ease-[cubic-bezier(0.25,1,0.5,1)]"
         style={{
