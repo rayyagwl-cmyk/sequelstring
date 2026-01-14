@@ -101,10 +101,11 @@ export const Header: React.FC<HeaderProps> = ({ showLogo = true, onNavigate }) =
           </div>
 
           {/* BOX 2: Menu Trigger */}
-          <div 
-            className="flex-grow h-full flex items-center justify-center cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors group relative"
+          <button
+            type="button"
+            className="flex-grow h-full flex items-center justify-center hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors group relative"
             onClick={toggleMenu}
-            title={isMenuOpen ? "Close Menu" : "Open Menu"}
+            aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
           >
             <div className="flex items-center gap-4">
               <span className="text-xs font-bold uppercase tracking-[0.2em] text-slate-900 dark:text-white group-hover:text-ss-deep dark:group-hover:text-ss-teal transition-colors">
@@ -120,17 +121,18 @@ export const Header: React.FC<HeaderProps> = ({ showLogo = true, onNavigate }) =
                   </div>
               </div>
             </div>
-          </div>
+          </button>
 
           {/* BOX 3: Request Demo */}
-          <div 
-            className="flex-shrink-0 min-w-[140px] md:min-w-[200px] h-full flex items-center justify-center border-l border-slate-100 dark:border-slate-800 cursor-pointer hover:bg-ss-deep hover:text-white transition-all duration-300 px-6"
+          <button
+            type="button"
+            className="flex-shrink-0 min-w-[140px] md:min-w-[200px] h-full flex items-center justify-center border-l border-slate-100 dark:border-slate-800 hover:bg-ss-deep group transition-all duration-300 px-6"
             onClick={handleDemoClick}
           >
-            <span className="text-xs font-bold uppercase tracking-widest text-slate-900 dark:text-white hover:text-white">
+            <span className="text-xs font-bold uppercase tracking-widest text-slate-900 dark:text-white group-hover:text-white">
               Request a Demo
             </span>
-          </div>
+          </button>
 
           {/* SCROLL INDICATOR LINE */}
           <div 
@@ -306,13 +308,15 @@ export const Header: React.FC<HeaderProps> = ({ showLogo = true, onNavigate }) =
              </div>
 
              {/* BOTTOM BAR: Switch Mode */}
-             <div 
+             <button
+                type="button"
+                aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
                 className="w-full py-5 px-8 lg:px-24 bg-white text-slate-900 flex items-center justify-between cursor-pointer hover:bg-slate-200 transition-colors border-t border-slate-200"
                 onClick={toggleTheme}
              >
                  <span className="text-sm font-bold uppercase tracking-widest">Switch Mode</span>
                  {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
-             </div>
+             </button>
 
           </div>
         </div>
