@@ -129,6 +129,7 @@ export const GeminiChat: React.FC = () => {
                 onClick={handleSend}
                 disabled={isLoading || !input.trim()}
                 className="text-ss-deep disabled:opacity-30 hover:text-ss-mid transition-colors"
+                aria-label="Send message"
               >
                 <Send size={18} />
               </button>
