@@ -80,7 +80,12 @@ export const GeminiChat: React.FC = () => {
                 <p className="text-xs text-ss-teal opacity-90">Online</p>
               </div>
             </div>
-            <button onClick={() => setIsOpen(false)} className="text-white/80 hover:text-white transition-colors">
+            <button
+              type="button"
+              onClick={() => setIsOpen(false)}
+              className="text-white/80 hover:text-white transition-colors"
+              aria-label="Close chat"
+            >
               <X size={20} />
             </button>
           </div>
@@ -126,9 +131,11 @@ export const GeminiChat: React.FC = () => {
                 disabled={isLoading}
               />
               <button 
+                type="button"
                 onClick={handleSend}
                 disabled={isLoading || !input.trim()}
                 className="text-ss-deep disabled:opacity-30 hover:text-ss-mid transition-colors"
+                aria-label="Send message"
               >
                 <Send size={18} />
               </button>
@@ -142,7 +149,9 @@ export const GeminiChat: React.FC = () => {
 
       {/* Toggle Button */}
       <button
+        type="button"
         onClick={() => setIsOpen(!isOpen)}
+        aria-label={isOpen ? 'Close chat' : 'Open chat'}
         className={`group flex items-center gap-2 px-4 py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 ${isOpen ? 'bg-slate-200 text-slate-600' : 'bg-ss-deep text-white'}`}
       >
         <span className={`${isOpen ? 'hidden' : 'block'} font-medium pr-1`}>Chat with us</span>
