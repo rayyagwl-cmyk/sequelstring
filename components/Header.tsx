@@ -89,22 +89,26 @@ export const Header: React.FC<HeaderProps> = ({ showLogo = true, onNavigate }) =
         <div className="h-full w-full max-w-[2000px] mx-auto flex relative">
           
           {/* BOX 1: Logo */}
-          <div 
-            className="flex-shrink-0 min-w-[120px] md:min-w-[200px] h-full flex items-center justify-center border-r border-slate-100 dark:border-slate-800 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors px-6"
+          <button
+            type="button"
+            className="flex-shrink-0 min-w-[120px] md:min-w-[200px] h-full flex items-center justify-center border-r border-slate-100 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors px-6 focus-visible:bg-slate-50 dark:focus-visible:bg-slate-800 outline-none"
             onClick={handleLogoClick}
+            aria-label="Go to home page"
           >
              <img 
                 src={logoUrl} 
                 alt="SequelString AI" 
                 className={`h-12 w-auto object-contain transition-opacity duration-500 ${showLogo ? 'opacity-100' : 'opacity-0'}`} 
               />
-          </div>
+          </button>
 
           {/* BOX 2: Menu Trigger */}
-          <div 
-            className="flex-grow h-full flex items-center justify-center cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors group relative"
+          <button
+            type="button"
+            className="flex-grow h-full flex items-center justify-center hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors group relative focus-visible:bg-slate-50 dark:focus-visible:bg-slate-800 outline-none"
             onClick={toggleMenu}
-            title={isMenuOpen ? "Close Menu" : "Open Menu"}
+            aria-label={isMenuOpen ? "Close Menu" : "Open Menu"}
+            aria-expanded={isMenuOpen}
           >
             <div className="flex items-center gap-4">
               <span className="text-xs font-bold uppercase tracking-[0.2em] text-slate-900 dark:text-white group-hover:text-ss-deep dark:group-hover:text-ss-teal transition-colors">
@@ -120,17 +124,18 @@ export const Header: React.FC<HeaderProps> = ({ showLogo = true, onNavigate }) =
                   </div>
               </div>
             </div>
-          </div>
+          </button>
 
           {/* BOX 3: Request Demo */}
-          <div 
-            className="flex-shrink-0 min-w-[140px] md:min-w-[200px] h-full flex items-center justify-center border-l border-slate-100 dark:border-slate-800 cursor-pointer hover:bg-ss-deep hover:text-white transition-all duration-300 px-6"
+          <button
+            type="button"
+            className="flex-shrink-0 min-w-[140px] md:min-w-[200px] h-full flex items-center justify-center border-l border-slate-100 dark:border-slate-800 hover:bg-ss-deep hover:text-white transition-all duration-300 px-6 focus-visible:bg-ss-deep focus-visible:text-white outline-none group"
             onClick={handleDemoClick}
           >
-            <span className="text-xs font-bold uppercase tracking-widest text-slate-900 dark:text-white hover:text-white">
+            <span className="text-xs font-bold uppercase tracking-widest text-slate-900 dark:text-white group-hover:text-white transition-colors">
               Request a Demo
             </span>
-          </div>
+          </button>
 
           {/* SCROLL INDICATOR LINE */}
           <div 
@@ -306,13 +311,15 @@ export const Header: React.FC<HeaderProps> = ({ showLogo = true, onNavigate }) =
              </div>
 
              {/* BOTTOM BAR: Switch Mode */}
-             <div 
-                className="w-full py-5 px-8 lg:px-24 bg-white text-slate-900 flex items-center justify-between cursor-pointer hover:bg-slate-200 transition-colors border-t border-slate-200"
+             <button
+                type="button"
+                className="w-full py-5 px-8 lg:px-24 bg-white text-slate-900 flex items-center justify-between hover:bg-slate-200 transition-colors border-t border-slate-200 focus-visible:bg-slate-200 outline-none"
                 onClick={toggleTheme}
+                aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
              >
                  <span className="text-sm font-bold uppercase tracking-widest">Switch Mode</span>
                  {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
-             </div>
+             </button>
 
           </div>
         </div>
