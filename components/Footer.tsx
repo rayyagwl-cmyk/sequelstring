@@ -59,9 +59,9 @@ export const Footer: React.FC = () => {
               <li><a href="#" className="hover:text-ss-teal transition-colors text-slate-400 hover:text-white font-light">Privacy Policy</a></li>
             </ul>
             <div className="flex gap-4 pt-4">
-              <a href="#" className="text-slate-500 hover:text-ss-teal transition-colors"><Linkedin size={18} /></a>
-              <a href="#" className="text-slate-500 hover:text-ss-teal transition-colors"><Twitter size={18} /></a>
-              <a href="#" className="text-slate-500 hover:text-ss-teal transition-colors"><Github size={18} /></a>
+              <a href="#" aria-label="LinkedIn" className="text-slate-500 hover:text-ss-teal transition-colors"><Linkedin size={18} /></a>
+              <a href="#" aria-label="Twitter" className="text-slate-500 hover:text-ss-teal transition-colors"><Twitter size={18} /></a>
+              <a href="#" aria-label="GitHub" className="text-slate-500 hover:text-ss-teal transition-colors"><Github size={18} /></a>
             </div>
           </div>
 
