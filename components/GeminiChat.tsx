@@ -67,7 +67,11 @@ export const GeminiChat: React.FC = () => {
     <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end">
       {/* Chat Window */}
       {isOpen && (
-        <div className="mb-4 w-[350px] sm:w-[400px] h-[500px] bg-white rounded-2xl shadow-2xl border border-gray-100 flex flex-col overflow-hidden animate-in slide-in-from-bottom-10 fade-in duration-300">
+        <div
+          role="dialog"
+          aria-label="SequelBot AI Chat"
+          className="mb-4 w-[350px] sm:w-[400px] h-[500px] bg-white rounded-2xl shadow-2xl border border-gray-100 flex flex-col overflow-hidden animate-in slide-in-from-bottom-10 fade-in duration-300"
+        >
           
           {/* Header */}
           <div className="bg-ss-deep p-4 flex items-center justify-between text-white">
@@ -80,13 +84,21 @@ export const GeminiChat: React.FC = () => {
                 <p className="text-xs text-ss-teal opacity-90">Online</p>
               </div>
             </div>
-            <button onClick={() => setIsOpen(false)} className="text-white/80 hover:text-white transition-colors">
+            <button
+              onClick={() => setIsOpen(false)}
+              className="text-white/80 hover:text-white transition-colors"
+              aria-label="Close chat window"
+            >
               <X size={20} />
             </button>
           </div>
 
           {/* Messages Area */}
-          <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-slate-50">
+          <div
+            className="flex-1 overflow-y-auto p-4 space-y-4 bg-slate-50"
+            role="log"
+            aria-live="polite"
+          >
             {messages.map((msg) => (
               <div 
                 key={msg.id} 
@@ -122,6 +134,7 @@ export const GeminiChat: React.FC = () => {
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={handleKeyPress}
                 placeholder="Ask about our services..."
+                aria-label="Message input"
                 className="flex-1 bg-transparent border-none outline-none text-sm text-slate-800 placeholder:text-slate-400"
                 disabled={isLoading}
               />
@@ -129,6 +142,7 @@ export const GeminiChat: React.FC = () => {
                 onClick={handleSend}
                 disabled={isLoading || !input.trim()}
                 className="text-ss-deep disabled:opacity-30 hover:text-ss-mid transition-colors"
+                aria-label="Send message"
               >
                 <Send size={18} />
               </button>
@@ -143,6 +157,8 @@ export const GeminiChat: React.FC = () => {
       {/* Toggle Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
+        aria-label={isOpen ? 'Close chat' : 'Open chat'}
+        aria-expanded={isOpen}
         className={`group flex items-center gap-2 px-4 py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 ${isOpen ? 'bg-slate-200 text-slate-600' : 'bg-ss-deep text-white'}`}
       >
         <span className={`${isOpen ? 'hidden' : 'block'} font-medium pr-1`}>Chat with us</span>
